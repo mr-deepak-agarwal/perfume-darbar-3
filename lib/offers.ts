@@ -8,8 +8,6 @@ export const OFFERS = ["PERFUMES FROM ₹350", "100 FRAGRANCES, 3 SIZES", "PAY O
 // Discount display. MRP shown (struck through) = selling price x MRP_MARKUP, rounded up to the next Rs 50 (Rs 500 -> Rs 750).
 // PLACEHOLDER: replace with the real MRPs (set `mrp` on each variant) before launch.
 export const MRP_MARKUP = 1.5;
-// Flip to true once order emails / SMS are wired up, so the order-success page stops saying they are off.
-export const NOTIFICATIONS_LIVE = false;
 // Only the 30 / 50 / 100 ml perfumes are sold for now (the client has shared those three bottles only).
 // Set to true to bring back the 6 ml and 12 ml attars (the copy that mentions attars was removed too, so re-add it as well).
 export const ATTARS_ENABLED = false;

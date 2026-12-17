@@ -12,7 +12,7 @@ export default function ProductImage({ p, vid = DEFAULT_VARIANT, pair = true }: 
   const v = variantOf(p, vid);
   const art = <Bottle b={specOf(p, v)} bg={tintOf(p)} />;
   const ins = pair ? inspiredOf(p.slug) : undefined;
-  if (ins) {
+  if (ins?.image) {
     return (
       <div className="absolute inset-0 grid grid-cols-2" style={{ background: tintOf(p)[1] }}>
         <figure className="relative"><img src={ins.image} alt={`${ins.brand} ${ins.name}, the original`} className="absolute inset-0 h-full w-full object-contain p-2" /><figcaption className="absolute inset-x-0 bottom-2 text-center text-[10px] font-semibold uppercase tracking-wider text-ink/70">Original</figcaption></figure>

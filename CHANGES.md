@@ -21,3 +21,16 @@ Re-run supabase/seed.sql (regenerated) so DB variants say "Attar"; the app also 
 - To refresh after new photos or a label change: python3 scripts/photo_plates.py && python3 scripts/make_photos.py (needs opencv-python-headless, numpy, pillow).
 - Label font is Lora (stand-in); change DISPLAY in make_photos.py to the brand serif.
 - components/Bottle.tsx (drawn bottle) is kept only as a fallback if a photo is missing.
+
+# Update: client logo and brand
+- Real logo (Perfume_Darbar_Final_Logo.pdf) converted to vector: lib/logo.ts + components/Logo.tsx (mark, wordmark, full, horizontal; colour via currentColor).
+- Used in: header (horizontal lockup), footer (stacked), favicon / apple icon (mark on brand emerald), social-share image, and on every bottle label (scripts/make_photos.py, brass on cream).
+- Brand files for the client: public/brand/ (SVG + PNG in gold, ink, white).
+- Brand gold is now the logo gold #D7B46A (--color-gold in app/globals.css). Palette: gold #D7B46A, emerald #0E3B33 / #082822, label cream #FAF6EE, ink #1E1410.
+
+# Update: WhatsApp, Trending now, Inspired, order emails + WhatsApp updates
+- Floating WhatsApp button (+91 75070 60125) on every page; product pages prefill the product name.
+- Trending now banner + carousel under the hero (replaces "Popular fragrances").
+- Inspired: lib/inspired.ts (empty), /inspired page, nav item and product line appear once rows are added.
+- Real checkout: POST /api/orders (server-side pricing, saved to Supabase, email via Resend + WhatsApp Cloud API). New order desk at /admin to move orders through Packed / Shipped / Out for delivery / Delivered; each change notifies the customer.
+- Run supabase/migrations_orders_notifications.sql and set the env vars in .env.local.example. Steps in README.

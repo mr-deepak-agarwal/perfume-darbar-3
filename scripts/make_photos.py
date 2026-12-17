@@ -61,22 +61,33 @@ def split_name(name):
         if dd < bd: bd, best = dd, i
     return [" ".join(w[:best]), " ".join(w[best:])]
 
+LOGO_SVG = os.path.join(HERE, "..", "public", "brand", "logo-full-ink.svg")
+_logo = {}
+def logo_png(width, rgb=(176, 134, 48)):
+    """the client's logo, recoloured to brass for the paper label"""
+    key = (width, rgb)
+    if key not in _logo:
+        import cairosvg, io
+        svg = open(LOGO_SVG).read().replace("#1e1410", "#%02x%02x%02x" % rgb)
+        _logo[key] = Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg.encode(), output_width=width))).convert("RGBA")
+    return _logo[key]
+
 def label_img(name, size_txt, aspect, W=1000):
     H = int(W / aspect)
     im = Image.new("RGB", (W, H), CREAM); d = ImageDraw.Draw(im)
     m = int(W * 0.045); d.rectangle([m, m, W - m, H - m], outline=GOLD, width=max(3, W // 280))
     u = H / 100.0
     lines = split_name(name); two = len(lines) == 2
-    d.text((W / 2, 17 * u), "PD", font=ImageFont.truetype(DISPLAY, int(13 * u)), fill=GOLD, anchor="mm")
-    spaced(d, (W / 2, 27 * u), "PERFUME DARBAR", ImageFont.truetype(SANS, int(5.6 * u)), INK, 5.0 * u / 4)
-    d.line([(W / 2 - 9 * u, 33 * u), (W / 2 + 9 * u, 33 * u)], fill=GOLD, width=max(2, W // 450))
-    fs = int((12.5 if not two else 10.5) * u)
+    lg = logo_png(int(40 * u))                                   # client logo: mark above wordmark
+    im.paste(lg, (int(W / 2 - lg.width / 2), int(7 * u)), lg)
+    d.line([(W / 2 - 9 * u, 50 * u), (W / 2 + 9 * u, 50 * u)], fill=GOLD, width=max(2, W // 450))
+    fs = int((11.5 if not two else 9.5) * u)
     f = ImageFont.truetype(DISPLAY, fs)
     while max(d.textlength(l, font=f) for l in lines) > W * 0.78 and fs > 20: fs -= 2; f = ImageFont.truetype(DISPLAY, fs)
-    y0 = 50 * u if not two else 44 * u
+    y0 = 62 * u if not two else 58 * u
     for i, l in enumerate(lines): d.text((W / 2, y0 + i * fs * 1.12), l, font=f, fill=INK, anchor="mm")
-    spaced(d, (W / 2, 76 * u), size_txt, ImageFont.truetype(SANS, int(6.2 * u)), INK, 4.5 * u / 4)
-    spaced(d, (W / 2, 84.5 * u), "EXTRAIT DE PARFUM", ImageFont.truetype(SANS_REG, int(4.4 * u)), MUTED, 3.2 * u / 4)
+    spaced(d, (W / 2, 79 * u), size_txt, ImageFont.truetype(SANS, int(6.0 * u)), INK, 4.5 * u / 4)
+    spaced(d, (W / 2, 88 * u), "EXTRAIT DE PARFUM", ImageFont.truetype(SANS_REG, int(4.2 * u)), MUTED, 3.2 * u / 4)
     return im
 
 # ---- compositing ------------------------------------------------------------------------------------------------

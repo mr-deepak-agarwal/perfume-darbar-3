@@ -8,6 +8,7 @@ import CartProvider from "@/components/CartContext";
 import WishlistProvider from "@/components/WishlistContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import WhatsAppButton from "@/components/WhatsAppButton";
 const display = Rozha_One({ subsets: ["latin"], weight: "400", variable: "--font-display" });
 const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-body" });
 export const metadata: Metadata = {
@@ -22,7 +23,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const catalog = await getCatalog();
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
-      <body><CatalogProvider catalog={catalog}><CartProvider><WishlistProvider><Header /><main>{children}</main><Footer /></WishlistProvider></CartProvider></CatalogProvider></body>
+      <body><CatalogProvider catalog={catalog}><CartProvider><WishlistProvider><Header /><main>{children}</main><Footer /><WhatsAppButton /></WishlistProvider></CartProvider></CatalogProvider></body>
     </html>
   );
 }

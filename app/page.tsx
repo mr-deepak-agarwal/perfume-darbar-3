@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Art, { tint, BlogCover } from "@/components/Art";
 import ProductCard from "@/components/ProductCard";
-import Carousel from "@/components/Carousel";
+import TrendingNow from "@/components/TrendingNow";
 import { collections, scents, scentBlurb, scentBg, occasions, occBlurb, money, VARIANT_META, Product, VariantId } from "@/lib/products";
 import { getCatalog } from "@/lib/catalog";
 import { posts } from "@/lib/content";
@@ -39,6 +39,8 @@ export default async function Home() {
         <div className="rule-gold" />
       </section>
 
+      <TrendingNow items={[...products].sort((a, b) => b.sold - a.sold).slice(0, 10)} />
+
       {/* sizes */}
       <section className={`${wrap} mt-16`}>
         <div className="grid gap-x-10 gap-y-8 md:grid-cols-[14rem_1fr] md:items-center">
@@ -51,10 +53,6 @@ export default async function Home() {
           </div>
         </div>
       </section>
-
-      {/* popular */}
-      <section className={`${wrap} mt-20`}><Head t="Popular fragrances" href="/shop" />
-        <Carousel>{[...products].sort((a, b) => b.sold - a.sold).slice(0, 10).map((p) => <div key={p.slug} className="w-60 shrink-0 snap-start md:w-64"><ProductCard p={p} showAdd /></div>)}</Carousel></section>
 
       {/* scent families */}
       <section className={`${wrap} mt-20`}><Head t="Shop by scent family" />

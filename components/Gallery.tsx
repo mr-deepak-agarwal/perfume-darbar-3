@@ -8,7 +8,7 @@ import { inspiredOf } from "@/lib/inspired";
 export default function Gallery({ p, vid = DEFAULT_VARIANT }: { p: Product; vid?: VariantId }) {
   const extra: string[] = [];
   const [i, setI] = useState(0);
-  const hasPair = !!inspiredOf(p.slug);
+  const hasPair = !!inspiredOf(p.slug)?.image;
   // view 0 = bottle alone (follows the size dropdown); view 1 = original vs inspired (if any); then real photos
   const views: React.ReactNode[] = [<ProductImage key="a" p={p} vid={vid} pair={false} />];
   if (hasPair) views.push(<ProductImage key="b" p={p} vid={vid} pair />);

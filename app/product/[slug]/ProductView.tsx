@@ -7,6 +7,7 @@ import { useCart } from "@/components/CartContext";
 import { useWishlist } from "@/components/WishlistContext";
 import { PREPAID_OFF } from "@/lib/offers";
 import Price from "@/components/Price";
+import { inspiredOf } from "@/lib/inspired";
 import SizeSelect from "@/components/SizeSelect";
 import { Product, VariantId, DEFAULT_VARIANT, money, hoursOf, variantOf } from "@/lib/products";
 type Review = { name: string; rating: number; text: string; date: string; verified: boolean };
@@ -33,6 +34,7 @@ export default function ProductView({ p, reviews }: { p: Product; reviews: Revie
         <div>
           <p className="text-sm text-ink/60">{p.family} · {p.category}</p>
           <h1 className="mt-1 text-4xl md:text-5xl">{p.name}</h1>
+          {inspiredOf(p.slug) && <p className="mt-1 text-sm text-ink/60">Inspired by {inspiredOf(p.slug)!.brand} {inspiredOf(p.slug)!.name}. Not affiliated with the original brand.</p>}
           <p className="mt-3 text-sm"><span className="text-amber">★★★★★</span> {p.rating} <a href="#reviews" className="text-ink/60 underline underline-offset-4">({p.reviews} Verified Reviews)</a></p>
           <p className="mt-2 text-sm font-medium text-plum">{n(p.top)} | {n(p.heart)} | {n(p.base)}</p>
           <p className="mt-4"><Price v={v} big /></p>

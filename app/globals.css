@@ -6,7 +6,7 @@
   --color-amber: #a8741f;    /* brass: gold used for text and links on light ground */
   --color-plum: #0e3b33;     /* mehndi emerald: the brand dark */
   --color-line: #e6d3ca;
-  --color-gold: #d2a24a;     /* zari gold: fills and rules on dark */
+  --color-gold: #d7b46a;     /* Perfume Darbar logo gold: fills and rules on dark */
   --color-deep: #082822;     /* deepest emerald: footer, header */
   --color-kesar: #e07b28;
   --font-serif: var(--font-display), Georgia, serif;
@@ -23,7 +23,7 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 400; letter-sp
   .btn { display: inline-flex; align-items: center; justify-content: center; background: var(--color-plum); color: #fff; padding: 0.85rem 1.7rem; border-radius: 2px; font-weight: 600; font-size: 0.93rem; letter-spacing: 0.01em; transition: background .2s, color .2s; }
   .btn:hover { background: var(--color-ink); }
   .btn-gold { background: var(--color-gold); color: var(--color-ink); }
-  .btn-gold:hover { background: #e3b660; }
+  .btn-gold:hover { background: #e6c585; }
   .btn-ghost { background: transparent; color: var(--color-ink); border: 1px solid var(--color-ink); }
   .btn-ghost:hover { background: var(--color-ink); color: #fff; }
   .btn-ghost-light { background: transparent; color: #fff; border: 1px solid rgb(255 255 255 / .5); }

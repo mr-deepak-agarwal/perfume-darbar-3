@@ -1,3 +1,4 @@
+import { hasInspired } from "@/lib/inspired";
 import type { MetadataRoute } from "next";
 import { collections } from "@/lib/products";
 import { getCatalog } from "@/lib/catalog";
@@ -15,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page("/shop", 0.9, "daily"),
     page("/quiz", 0.7, "monthly"),
     page("/celebs-choice", 0.6),
+    ...(hasInspired() ? [page("/inspired", 0.6)] : []),
     page("/collections", 0.7),
     ...collections.map((c) => page(`/collections/${c.slug}`, 0.8)),
     ...products.map((p) => page(`/product/${p.slug}`, 0.9)),
